@@ -1,0 +1,160 @@
+/* ===== FLOATING CHAT BUTTON WITH RIPPLE & BOBBING ANIMATION ===== */
+.floating-chat-btn {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #00a859 0%, #00c16e 100%);
+  border: none;
+  box-shadow: 0 8px 24px rgba(0, 168, 89, 0.35);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 1000;
+  color: white;
+  animation: float-bob 3s ease-in-out infinite;
+}
+
+/* Sóng lan tỏa nhẹ nhàng (Pulse / Ripples effect) */
+.floating-chat-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: rgba(0, 168, 89, 0.4);
+  z-index: -1;
+  animation: chat-ripple 2.4s cubic-bezier(0.1, 0.8, 0.3, 1) infinite;
+}
+
+.floating-chat-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: rgba(0, 168, 89, 0.25);
+  z-index: -1;
+  animation: chat-ripple 2.4s cubic-bezier(0.1, 0.8, 0.3, 1) 0.8s infinite;
+}
+
+.floating-chat-btn:hover {
+  transform: scale(1.12);
+  box-shadow: 0 12px 30px rgba(0, 168, 89, 0.45);
+}
+
+.floating-chat-btn:active {
+  transform: scale(0.92);
+}
+
+.floating-chat-btn.active {
+  background: linear-gradient(135deg, #ff4757, #ff6b81);
+  box-shadow: 0 8px 24px rgba(255, 71, 87, 0.4);
+}
+
+.floating-chat-btn.active::before {
+  background: rgba(255, 71, 87, 0.4);
+}
+
+.floating-chat-btn.active::after {
+  background: rgba(255, 71, 87, 0.25);
+}
+
+@keyframes chat-ripple {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+@keyframes float-bob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* ===== BADGE ===== */
+.chat-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: #ff4757;
+  color: white;
+  font-size: 11px;
+  font-weight: 800;
+  border-radius: 12px;
+  padding: 3px 8px;
+  border: 2px solid white;
+  box-shadow: 0 2px 8px rgba(255, 71, 87, 0.4);
+  animation: badge-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes badge-pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+/* ===== CHAT WINDOW ===== */
+.floating-chat-window {
+  position: fixed;
+  bottom: 100px;
+  right: 28px;
+  width: 390px;
+  height: 560px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.18);
+  z-index: 999;
+  overflow: hidden;
+  animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .floating-chat-window {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    bottom: 0;
+    right: 0;
+  }
+  
+  .floating-chat-btn {
+    bottom: 20px;
+    right: 20px;
+    width: 56px;
+    height: 56px;
+  }
+}
